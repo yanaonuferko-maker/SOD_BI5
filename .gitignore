@@ -14,3 +14,4 @@ data/processed/
 
 # Системные файлы
 .DS_Store
+my_proj/
