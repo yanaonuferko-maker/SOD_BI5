@@ -10,7 +10,7 @@
 
 ## Источник
 
-- **Open-Meteo Historical Weather API** - открытое API без ключа и регистрации. Этот источник выбран для всех четырех этапов проекта (ДЗ 1–4) и меняться не будет.
+- **Open-Meteo Historical Weather API** - открытое API без ключа и регистрации. Этот источник выбран для всех четырех этапов проекта (ДЗ 1-4) и меняться не будет.
 - Документация: https://open-meteo.com/en/docs/historical-weather-api
 - Адрес запроса: `https://archive-api.open-meteo.com/v1/archive`
 - Условия использования: https://open-meteo.com/en/terms
