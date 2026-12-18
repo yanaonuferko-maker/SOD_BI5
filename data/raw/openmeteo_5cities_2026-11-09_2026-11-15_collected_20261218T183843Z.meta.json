@@ -1,0 +1,88 @@
+{
+  "source": "Open-Meteo Historical Weather API",
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "license": "CC BY 4.0, Weather data by Open-Meteo.com",
+  "collected_at_utc": "2026-12-18T18:38:43+00:00",
+  "start_date": "2026-11-09",
+  "end_date": "2026-11-15",
+  "hourly_fields": [
+    "temperature_2m",
+    "precipitation",
+    "wind_speed_10m"
+  ],
+  "units": {
+    "temperature_2m": "°C",
+    "precipitation": "mm",
+    "wind_speed_10m": "km/h"
+  },
+  "rows": 840,
+  "cities": 5,
+  "requests": [
+    {
+      "city": "Riga",
+      "params": {
+        "latitude": 56.95,
+        "longitude": 24.11,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-15",
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
+        "timezone": "Europe/Riga"
+      },
+      "status": "ok",
+      "rows": 168
+    },
+    {
+      "city": "Tallinn",
+      "params": {
+        "latitude": 59.44,
+        "longitude": 24.75,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-15",
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
+        "timezone": "Europe/Tallinn"
+      },
+      "status": "ok",
+      "rows": 168
+    },
+    {
+      "city": "Helsinki",
+      "params": {
+        "latitude": 60.17,
+        "longitude": 24.94,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-15",
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
+        "timezone": "Europe/Helsinki"
+      },
+      "status": "ok",
+      "rows": 168
+    },
+    {
+      "city": "Saint Petersburg",
+      "params": {
+        "latitude": 59.94,
+        "longitude": 30.31,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-15",
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
+        "timezone": "Europe/Moscow"
+      },
+      "status": "ok",
+      "rows": 168
+    },
+    {
+      "city": "Moscow",
+      "params": {
+        "latitude": 55.75,
+        "longitude": 37.62,
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-15",
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
+        "timezone": "Europe/Moscow"
+      },
+      "status": "ok",
+      "rows": 168
+    }
+  ],
+  "csv_file": "openmeteo_5cities_2026-11-09_2026-11-15_collected_20261218T183843Z.csv"
+}
