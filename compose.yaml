@@ -1,0 +1,11 @@
+services:
+  clean:
+    build: .
+    volumes:
+      - ./data:/app/data
+  collect:
+    build: .
+    command: ["python", "src/collect.py"]
+    volumes:
+      - ./data:/app/data
+    profiles: ["collect"]

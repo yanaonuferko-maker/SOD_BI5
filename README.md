@@ -88,23 +88,69 @@
 
 **API-ключ не нужен** - Open-Meteo работает без регистрации. Поэтому реального `.env` нет; `.env` все равно указан в `.gitignore`, `.env.example` не содержит секретов.
 
-## План следующего шага (ДЗ 3)
+## Очистка данных (ДЗ 3)
 
-Написать `src/clean.py`: приведение типов, проверка дубликатов и ключа (город + час), невозможных значений и полноты суток; журнал очистки, словарь данных, assert-проверки и запуск через Docker.
+Гранулярность и ключ: [docs/data_quality.md](docs/data_quality.md) · правила и журнал: [docs/cleaning_decisions.md](docs/cleaning_decisions.md) · словарь данных: [docs/data_dictionary.md](docs/data_dictionary.md).
+
+Конвейер `src/clean.py`: `convert_types - drop_exact_duplicates - check_key_conflicts - mask_impossible_values - add_time_features - flag_rare_values - validate` (функции соединены через `DataFrame.pipe`). Сырой снимок только читается; результат при каждом запуске перезаписывается целиком, поэтому повторный запуск не накапливает дубликаты.
+
+Результат на снимке: 840 строк - 840 строк; пропусков, дубликатов, повторов ключа и невозможных значений нет; флагов редких значений - 0. Все 35 город-дней полные (по 24 часа).
+
+## Воспроизведение
+
+1. **Python:** 3.12. Зависимости: `python -m pip install -r requirements.txt` (для контейнера - `requirements-pipeline.txt`).
+2. **Входной снимок:** уже в репозитории - `data/raw/openmeteo_5cities_2026-11-09_2026-11-15_collected_20261218T183843Z.csv` (840 строк, 79 КБ). Новый снимок можно собрать командой `python src/collect.py`.
+3. **Локальный запуск** (из корня репозитория, с активированным окружением):
+
+       python src/clean.py
+
+   Конкретный файл: `python src/clean.py --input data/raw/openmeteo_5cities_2026-11-09_2026-11-15_collected_20261218T183843Z.csv`
+4. **Docker** (нужен запущенный Docker Desktop):
+
+       docker compose up --build
+
+   Папка `data/` подключается как volume, поэтому результат появляется в `data/processed` на компьютере. Данные и `.env` в образ не копируются: `Dockerfile` копирует только `src/` и `requirements-pipeline.txt`, плюс есть `.dockerignore`.
+   Необязательно - сбор в контейнере: `docker compose run --rm collect` (создаст новый снимок в `data/raw`).
+5. **Выходные файлы** (`data/processed/`):
+   - `openmeteo_hourly_clean.csv` - почасовые данные, 840 строк;
+   - `openmeteo_daily_city.csv` - сутки × город, 35 строк (среднесуточная, минимальная, максимальная температура);
+   - `cleaning_journal.csv` - журнал правил очистки;
+   - `quality_report.json` - отчет о качестве.
+6. **Проверки (assert), которые должны пройти:** ключ `(city, time)` непустой и уникален; ровно 5 ожидаемых городов и известные часовые пояса; в каждых сутках каждого города 24 часа (0…23); температура без пропусков и в пределах [-60; 50] °C; осадки и ветер ≥ 0; узел сетки модели не дальше 0.3° от города; после очистки осталось ≥ 95 % строк.
+7. **Ограничения:** реанализ, а не измерения станций; значения относятся к узлу сетки модели около города; среднесуточная температура = среднее 24 часов (не методика метеослужб); сутки по местному времени (UTC+2 и UTC+3); один снимок одной недели ноября - вывод не обобщается на сезон. Подробнее - в `docs/cleaning_decisions.md`.
+
+Среда JupyterLab из практики запускается отдельно: `docker compose -f compose.jupyter.yml up`.
+
+## План следующего шага (ДЗ 4)
+
+Графики по `data/processed/openmeteo_daily_city.csv` (среднесуточная температура пяти городов 15.11.2026 и за неделю), ответ на исследовательский вопрос и проверка гипотезы, Flask-страница.
+
+## Структура репозитория
 
 ## Структура репозитория
 
 ```
 ├─ data/
-│  ├─ raw/                  # пробный срез ДЗ 1 + снимок ДЗ 2 (CSV + meta.json)
-│  └─ processed/            # очищенные данные (ДЗ 3)
+│  ├─ raw/                        # пробный срез ДЗ 1 + снимок ДЗ 2 (CSV + meta.json); вручную не правится
+│  └─ processed/                  # результат src/clean.py (ДЗ 3)
+├─ docs/
+│  ├─ data_quality.md             # одна строка, ключ, критичные поля
+│  ├─ cleaning_decisions.md       # правила очистки и ограничения
+│  └─ data_dictionary.md          # словарь данных
 ├─ notebooks/
-│  └─ 00_source_probe.ipynb # пробный осмотр источника (ДЗ 1)
+│  └─ 00_source_probe.ipynb       # пробный осмотр источника (ДЗ 1)
 ├─ src/
-│  └─ collect.py            # сборщик снимка (ДЗ 2)
+│  ├─ collect.py                  # сборщик (ДЗ 2)
+│  └─ clean.py                    # очистка raw -> processed (ДЗ 3)
+├─ Dockerfile                     # образ для очистки (ДЗ 3)
+├─ compose.yaml                   # docker compose up --build
+├─ Dockerfile.jupyter             # среда JupyterLab из практики
+├─ compose.jupyter.yml            # docker compose -f compose.jupyter.yml up
+├─ requirements.txt               # полная среда курса
+├─ requirements-pipeline.txt      # зависимости контейнера очистки
+├─ .dockerignore
 ├─ .env.example
 ├─ .gitignore
-├─ README.md
-└─ requirements.txt
+└─ README.md
 ```
 

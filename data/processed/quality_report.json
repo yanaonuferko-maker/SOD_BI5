@@ -1,0 +1,39 @@
+{
+  "input_file": "openmeteo_5cities_2026-11-09_2026-11-15_collected_20261218T183843Z.csv",
+  "input_rows": 840,
+  "output_rows": 840,
+  "exact_duplicates_in_raw": 0,
+  "key_unique": true,
+  "cities": [
+    "Helsinki",
+    "Moscow",
+    "Riga",
+    "Saint Petersburg",
+    "Tallinn"
+  ],
+  "dates": [
+    "2026-11-09",
+    "2026-11-15"
+  ],
+  "missing_values": {
+    "temperature_2m": 0,
+    "precipitation": 0,
+    "wind_speed_10m": 0
+  },
+  "temp_jump_flags": 0,
+  "strong_wind_flags": 0,
+  "heavy_precip_flags": 0,
+  "temperature_range_c": [
+    -0.5,
+    8.8
+  ],
+  "checks_passed": [
+    "key_city_time_not_null_and_unique",
+    "expected_cities_and_timezones",
+    "24_hours_per_city_day",
+    "temperature_complete_and_in_range",
+    "precipitation_and_wind_nonnegative",
+    "grid_point_within_0.3_deg",
+    "at_least_95_percent_rows_kept"
+  ]
+}

@@ -1,6 +1,8 @@
 services:
   course:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.jupyter
     ports:
       - "8888:8888"
       - "5000:5000"
