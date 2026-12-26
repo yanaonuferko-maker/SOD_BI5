@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Готовый шаблон: новые кнопки появляются из FILTER_OPTIONS автоматически. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{{ page_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{ page_title }}</h1>
+      <p>{{ page_subtitle }}</p>
+    </header>
+
+    <section class="dashboard" aria-label="График и фильтр">
+      <figure>
+        <img src="{{ chart_url }}" alt="{{ page_title }}: {{ selected_label }}">
+        <figcaption>Текущий срез: <strong>{{ selected_label }}</strong>. Адрес графика: <code>{{ chart_url }}</code></figcaption>
+      </figure>
+
+      <aside>
+        <h2>{{ filter_label }}</h2>
+        <div class="buttons">
+          {% for value, label in filter_options.items() %}
+          <a href="{{ url_for('index', filter=value) }}"
+             class="{{ 'active' if selected == value else '' }}"
+             {% if selected == value %}aria-current="page"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </div>
+        <p class="hint">Каждая кнопка меняет GET-параметр <code>filter</code>. Flask заново строит график по выбранному срезу.</p>
+      </aside>
+    </section>
+
+    <footer>{{ source_note }}</footer>
+  </main>
+</body>
+</html>
